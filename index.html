@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>анти ии qwen академия | доска методических рекомендаций для учителей</title>
+  <meta name="description" content="Главная доска методических рекомендаций для учителей. Бесплатные офлайн-проекты по всем основным школьным предметам для работы с обучающимися с рисками учебной неуспешности.">
+
+  <!-- favicon.ico должен лежать рядом с index.html -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.ico">
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: #000000; text-decoration: underline; }
+    a:hover { text-decoration: none; border-bottom: 2px solid #000000; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid #000000; outline-offset: 3px; }
+    
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: #000000; color: #ffffff; padding: 10px 14px;
+      border-radius: 0 0 10px 0; text-decoration: none; font-weight: 800;
+    }
+    .skip-link:focus { left: 0; }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: #ffffff; border-bottom: 2px solid #000000;
+    }
+    .topbar { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap {
+      width: 46px; height: 46px; flex: 0 0 auto;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #000000; border-radius: 14px; background: #ffffff; overflow: hidden;
+    }
+    .brand-logo, .brand-logo-fallback { width: 46px; height: 46px; display: block; object-fit: contain; background: #ffffff; }
+    .brand-logo-fallback { display: none; }
+    .logo-wrap.img-error .brand-logo { display: none; }
+    .logo-wrap.img-error .brand-logo-fallback { display: block; }
+    .brand strong { display: block; font-size: 16px; line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; }
+    .brand small { display: block; color: #000000; font-size: 12px; line-height: 1.35; margin-top: 2px; }
+
+    main { padding: 32px 0 60px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; margin: 24px 0 16px; letter-spacing: -0.02em; }
+    h2 { font-size: 24px; margin: 32px 0 16px; line-height: 1.2; border-bottom: 2px solid #000000; padding-bottom: 8px; }
+    p { margin: 0 0 12px; }
+
+    .lead { font-size: 16px; max-width: 70ch; margin-bottom: 24px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card {
+      border: 1px solid #000000; border-radius: 18px; padding: 20px;
+      background: #ffffff; break-inside: avoid; display: flex; flex-direction: column;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 18px; }
+    .card p { flex-grow: 1; font-size: 14px; margin-bottom: 16px; }
+    .card .btn { margin-top: auto; text-align: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 2px solid #000000; background: #ffffff; color: #000000;
+      padding: 12px 16px; border-radius: 14px; font-weight: 850;
+      cursor: pointer; text-decoration: none; font-size: 15px;
+      transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; border-bottom: 3px solid #000000; }
+    .btn.small { padding: 9px 12px; font-size: 14px; border-radius: 12px; }
+
+    .support-card {
+      border: 2px solid #000000; border-radius: 24px; padding: 24px;
+      background: #ffffff; break-inside: avoid; text-align: center;
+    }
+    .phone {
+      font-weight: 900; text-decoration: none; border-bottom: 2px dashed #000000;
+      color: #000000; white-space: nowrap; font-size: 18px; display: inline-block; margin: 8px 0;
+    }
+    .phone:hover { border-bottom-style: solid; text-decoration: none; }
+    .inline-control { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0; }
+    .note { font-size: 13px; color: #000000; margin-top: 8px; }
+
+    .callout {
+      border: 1px solid #000000; border-left: 6px solid #000000;
+      padding: 16px; margin: 20px 0; background: #ffffff; border-radius: 0 12px 12px 0;
+    }
+
+    footer {
+      padding: 28px 0 46px; color: #000000; text-align: center;
+      border-top: 2px solid #000000; margin-top: 40px; font-size: 14px;
+    }
+
+    #toastRegion {
+      position: fixed; right: 16px; bottom: 16px; z-index: 1000;
+      display: grid; gap: 10px; max-width: min(380px, calc(100vw - 32px));
+    }
+    .toast {
+      padding: 12px 14px; border: 2px solid #000000; border-radius: 14px;
+      background: #ffffff; font-weight: 850;
+    }
+
+    @media (max-width: 600px) {
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .inline-control { flex-direction: column; }
+    }
+
+    @media print {
+      header, .btn, button, #toastRegion, .skip-link { display: none !important; }
+      body { background: #ffffff; color: #000000; font-size: 12pt; }
+      .container { width: 100%; }
+      .card, .support-card, .callout { background: #ffffff; break-inside: avoid; border: 1px solid #000000; }
+      a[href^="http"]::after, a[href^="tel"]::after { content: " (" attr(href) ")"; font-size: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">перейти к содержимому</a>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <span class="logo-wrap">
+          <img class="brand-logo" src="favicon.ico" alt="логотип анти ии qwen академия" onerror="this.parentElement.classList.add('img-error')">
+          <svg class="brand-logo-fallback" viewBox="0 0 64 64" role="img" aria-label="запасной логотип анти ии qwen академия">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#000000"></rect>
+            <circle cx="30" cy="30" r="16" fill="none" stroke="#ffffff" stroke-width="5"></circle>
+            <path d="M40 40 L52 52" stroke="#ffffff" stroke-width="6" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div>
+          <strong>анти ии qwen академия</strong>
+          <small>доска методических рекомендаций для учителей • 2027</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>доска методических рекомендаций для учителей</h1>
+    <p class="lead">
+      бесплатные социальные офлайн-проекты для преподавания учебных предметов 
+      в образовательных организациях с высокой долей обучающихся с рисками учебной неуспешности.
+      все материалы работают без интернета, не собирают данные и готовы к печати.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>биология</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по биологии для учителей по работе с обучающимися с рисками учебной неуспешности. таблицы, схемы, генетика, экосистемы. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-biology-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>география</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по географии для учителей по работе с обучающимися с рисками учебной неуспешности. карты, факты, причинно-следственные связи, дифференциация заданий. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-geography-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>иностранный язык</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по иностранному языку для учителей по работе с обучающимися с рисками учебной неуспешности. аудирование, чтение, грамматика, письмо, говорение. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-foreign-language-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>информатика и икт</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по информатике и икт для учителей по работе с обучающимися с рисками учебной неуспешности. системы счисления, логика, алгоритмы, базы данных, кодирование. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-informatics-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>история</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по истории для учителей по работе с обучающимися с рисками учебной неуспешности. факты, даты, культура, карты, источники, аргументация, сочинение. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-history-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>литература</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по литературе для учителей по работе с обучающимися с рисками учебной неуспешности. термины, анализ лирики, аргументация, сочинение, дифференциация помощи. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-literature-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>математика</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по математике для учителей по работе с обучающимися с рисками учебной неуспешности. базовый и профильный уровни, графики, схемы, формирующее оценивание. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-mathematics-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>обществознание</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по обществознанию для учителей по работе с обучающимися с рисками учебной неуспешности. понятия, таблицы, экономика, право, эссе. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-social-studies-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>русский язык</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по русскому языку для учителей по работе с обучающимися с рисками учебной неуспешности. орфография, пунктуация, текст, сочинение, нормы языка. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-russian-language-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>физика</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по физике для учителей по работе с обучающимися с рисками учебной неуспешности. механика, мкт, электродинамика, квантовая физика, графики. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-physics-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>химия</h3>
+        <p>бесплатный социальный офлайн-проект: методические рекомендации по химии для учителей по работе с обучающимися с рисками учебной неуспешности. таблицы, формулы, химические реакции, расчёты. работает без интернета.</p>
+        <a class="btn" href="https://ancf-hue.github.io/anti-ai-qwen-academy-chemistry-methods/" target="_blank" rel="noopener noreferrer">открыть проект ↗</a>
+      </article>
+    </div>
+
+    <section id="support">
+      <h2>🤝 поддержать проект 💙</h2>
+      <div class="support-card">
+        <p>приложение бесплатное. было и останется.</p>
+        <p>если проект помог вам или вашим близким — можете поддержать разработку добровольным переводом.</p>
+
+        <div class="inline-control">
+          <span><strong>📱 перевод по номеру телефона:</strong></span>
+          <a class="phone" href="tel:+79202275676">8-920-227-56-76</a>
+          <button class="btn small" type="button" data-action="copy-phone">📋 копировать номер</button>
+        </div>
+        
+        <p class="note">✅ деньги придут мгновенно. без комиссии. безопасно.</p>
+        <p>❤️ спасибо за поддержку!</p>
+
+        <div class="callout">
+          <p>
+            <strong>🌟 👉 каталог бесплатных офлайн-приложений anti-ai shield:</strong><br>
+            <a href="https://ancf-hue.github.io/" target="_blank" rel="noopener noreferrer">https://ancf-hue.github.io/</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      анти ии qwen академия • бесплатный html-проект • доска методических рекомендаций • 2027
+    </div>
+  </footer>
+
+  <div id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    "use strict";
+    const PHONE_TEXT = "8-920-227-56-76";
+
+    function showToast(message) {
+      const region = document.getElementById("toastRegion");
+      if (!region) return;
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      region.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 3200);
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        const ok = document.execCommand("copy");
+        if (ok) showToast("номер скопирован в буфер обмена.");
+        else showToast("не удалось скопировать. номер: " + text);
+      } catch (error) {
+        showToast("не удалось скопировать. номер: " + text);
+      }
+      textarea.remove();
+    }
+
+    async function copyPhone() {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(PHONE_TEXT);
+          showToast("номер скопирован в буфер обмена.");
+          return;
+        } catch (error) {
+          fallbackCopy(PHONE_TEXT);
+          return;
+        }
+      }
+      fallbackCopy(PHONE_TEXT);
+    }
+
+    document.addEventListener("click", (event) => {
+      const copyButton = event.target.closest("[data-action='copy-phone']");
+      if (copyButton) {
+        event.preventDefault();
+        copyPhone();
+      }
+    });
+  </script>
+</body>
+</html>
